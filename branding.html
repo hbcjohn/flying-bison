@@ -36,6 +36,7 @@
                 <div class="hidden md:flex items-center space-x-8">
                     <a href="about.html" class="hover:text-gold transition font-medium">About Us</a>
                     <a href="products.html" class="hover:text-gold transition font-medium">Products</a>
+                    <a href="merch.html" class="hover:text-gold transition font-medium">Merch</a>
                     <a href="contact.html" class="hover:text-gold transition font-medium">Contact</a>
                     <a href="branding.html" class="text-gold transition font-medium">Branding</a>
                 </div>
@@ -46,6 +47,19 @@
                     <button class="hover:text-gold transition">
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
                     </button>
+                    <button id="mobile-menu-btn" class="md:hidden hover:text-gold transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden border-t border-white/10 pb-4">
+                <div class="flex flex-col pt-2">
+                    <a href="index.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Home</a>
+                    <a href="about.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">About Us</a>
+                    <a href="products.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Products</a>
+                    <a href="merch.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Merch</a>
+                    <a href="contact.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Contact</a>
+                    <a href="branding.html" class="block py-2 text-gold font-medium">Branding</a>
                 </div>
             </div>
         </div>
@@ -80,6 +94,7 @@
                     <a href="index.html" class="hover:text-gold transition">Home</a>
                     <a href="about.html" class="hover:text-gold transition">About Us</a>
                     <a href="products.html" class="hover:text-gold transition">Products</a>
+                    <a href="merch.html" class="hover:text-gold transition">Merch</a>
                     <a href="contact.html" class="hover:text-gold transition">Contact</a>
                     <a href="branding.html" class="text-gold transition">Branding</a>
                 </div>
@@ -94,5 +109,16 @@
             </div>
         </div>
     </footer>
+    <script>
+        (function () {
+            var btn = document.getElementById('mobile-menu-btn');
+            var menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', function () {
+                var closed = menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+            });
+        })();
+    </script>
 </body>
 </html>

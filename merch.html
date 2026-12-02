@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="images/FlyingBison_Favicon.png" type="image/png">
+    <title>Merch - Flying Bison Brewing Company</title>
+    <meta name="description" content="Official Flying Bison Brewing Company merch. Navy embroidered hoodie and navy Carhartt beanie hat.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Oswald', 'sans-serif'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0D1B2A',
+                        'navy-light': '#1B2838',
+                        'gold': '#C9A227',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased">
+    <!-- Navigation -->
+    <nav class="bg-navy text-white sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="index.html" class="text-2xl font-display font-bold tracking-wide">FLYING BISON</a>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="about.html" class="hover:text-gold transition font-medium">About Us</a>
+                    <a href="products.html" class="hover:text-gold transition font-medium">Products</a>
+                    <a href="merch.html" class="text-gold transition font-medium">Merch</a>
+                    <a href="contact.html" class="hover:text-gold transition font-medium">Contact</a>
+                    <a href="branding.html" class="hover:text-gold transition font-medium">Branding</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button class="hover:text-gold transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
+                    </button>
+                    <button class="hover:text-gold transition">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                    </button>
+                    <button id="mobile-menu-btn" class="md:hidden hover:text-gold transition" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+                    </button>
+                </div>
+            </div>
+            <div id="mobile-menu" class="md:hidden hidden border-t border-white/10 pb-4">
+                <div class="flex flex-col pt-2">
+                    <a href="index.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Home</a>
+                    <a href="about.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">About Us</a>
+                    <a href="products.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Products</a>
+                    <a href="merch.html" class="block py-2 text-gold font-medium">Merch</a>
+                    <a href="contact.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Contact</a>
+                    <a href="branding.html" class="block py-2 text-gray-200 font-medium hover:text-gold transition">Branding</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Merch Header -->
+    <section class="bg-white py-16 md:py-20">
+        <div class="max-w-3xl mx-auto px-6 text-center">
+            <h1 class="font-display text-4xl md:text-5xl font-bold text-navy mb-4">Merch</h1>
+            <p class="text-lg text-gray-600 leading-relaxed">
+                Official Flying Bison Brewing Company gear, made for Buffalo weather and Buffalo pride.
+            </p>
+        </div>
+    </section>
+
+    <!-- Merch Grid -->
+    <section class="bg-gray-50 py-12 md:py-16">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-10">
+
+                <!-- Hoodie -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="bg-gray-50 p-4">
+                        <img id="hoodie-main" src="images/FlyingBisonHoodie_Front.jpg" alt="Flying Bison Navy Hoodie - front" class="w-full rounded-xl object-cover bg-white" style="aspect-ratio: 1/1;">
+                        <div class="grid grid-cols-4 gap-3 mt-3">
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-2 ring-navy focus:outline-none" data-target="hoodie-main" data-src="images/FlyingBisonHoodie_Front.jpg" data-alt="Flying Bison Navy Hoodie - front">
+                                <img src="images/FlyingBisonHoodie_Front.jpg" alt="Hoodie front thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-1 ring-gray-200 hover:ring-gold focus:outline-none" data-target="hoodie-main" data-src="images/FlyingBisonHoodie_Detail.jpg" data-alt="Flying Bison Navy Hoodie - embroidered emblem detail">
+                                <img src="images/FlyingBisonHoodie_Detail.jpg" alt="Hoodie emblem detail thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-1 ring-gray-200 hover:ring-gold focus:outline-none" data-target="hoodie-main" data-src="images/FlyingBisonHoodie_Detail2.jpg" data-alt="Flying Bison Navy Hoodie - patch detail">
+                                <img src="images/FlyingBisonHoodie_Detail2.jpg" alt="Hoodie patch detail thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-1 ring-gray-200 hover:ring-gold focus:outline-none" data-target="hoodie-main" data-src="images/FlyingBisonHoodie_Back.jpg" data-alt="Flying Bison Navy Hoodie - back">
+                                <img src="images/FlyingBisonHoodie_Back.jpg" alt="Hoodie back thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col flex-1">
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h2 class="font-display text-2xl md:text-3xl font-bold text-navy">Navy Hoodie</h2>
+                            <span class="font-display text-2xl font-bold text-gold whitespace-nowrap">$60</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Navy Embroidered Pullover Hoodie &middot; WELD Mfg.</p>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Made for crisp Western New York evenings, game-day tailgates, and relaxing with a fresh pint,
+                            this deep navy pullover features the iconic Flying Bison winged emblem richly embroidered in
+                            bold gold across the chest for a standout, vintage-inspired look.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            Built with raglan sleeves, a classic kangaroo pocket, matching drawstrings with metal aglets,
+                            and a durable, breathable 80% cotton / 20% ramie French terry blend &mdash; a structured fit that
+                            holds its shape while getting softer with every wear. Finished with a custom woven
+                            &ldquo;Est. 2000&rdquo; Flying Bison patch stitched on the front pocket.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-700 mb-6">
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Custom gold embroidery:</strong> high-stitch-count winged emblem across the chest.</span></li>
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Signature heritage patch:</strong> woven &ldquo;Est. 2000&rdquo; label above the ribbed hem.</span></li>
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Premium fabric blend:</strong> 80% cotton / 20% ramie heavyweight French terry.</span></li>
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Sizes:</strong> Small &ndash; 2X-Large</span></li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="https://www.hamburgbrewing.com/collections/flying-bison/products/flying-bison-navy-hoodie" target="_blank" rel="noopener noreferrer" class="block text-center bg-navy text-white px-8 py-3 rounded-lg font-display font-medium tracking-wide hover:bg-gold hover:text-navy transition">
+                                Shop the Hoodie
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Beanie -->
+                <article class="bg-white rounded-2xl overflow-hidden shadow-sm flex flex-col">
+                    <div class="bg-gray-50 p-4">
+                        <img id="beanie-main" src="images/FlyingBisonBeanie_Front.jpg" alt="Flying Bison Navy Carhartt Beanie - front" class="w-full rounded-xl object-cover bg-white" style="aspect-ratio: 1/1;">
+                        <div class="grid grid-cols-4 gap-3 mt-3">
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-2 ring-navy focus:outline-none" data-target="beanie-main" data-src="images/FlyingBisonBeanie_Front.jpg" data-alt="Flying Bison Navy Carhartt Beanie - front">
+                                <img src="images/FlyingBisonBeanie_Front.jpg" alt="Beanie front thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-1 ring-gray-200 hover:ring-gold focus:outline-none" data-target="beanie-main" data-src="images/FlyingBisonBeanie_Detail.jpg" data-alt="Flying Bison Navy Carhartt Beanie - logo detail">
+                                <img src="images/FlyingBisonBeanie_Detail.jpg" alt="Beanie logo detail thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                            <button type="button" class="thumb rounded-lg overflow-hidden ring-1 ring-gray-200 hover:ring-gold focus:outline-none" data-target="beanie-main" data-src="images/FlyingBisonBeanie_Back.jpg" data-alt="Flying Bison Navy Carhartt Beanie - Carhartt patch on back">
+                                <img src="images/FlyingBisonBeanie_Back.jpg" alt="Beanie Carhartt patch thumbnail" class="w-full object-cover" style="aspect-ratio: 1/1;">
+                            </button>
+                            <div aria-hidden="true"></div>
+                        </div>
+                    </div>
+                    <div class="p-6 md:p-8 flex flex-col flex-1">
+                        <div class="flex items-start justify-between gap-4 mb-3">
+                            <h2 class="font-display text-2xl md:text-3xl font-bold text-navy">Navy Carhartt Beanie</h2>
+                            <span class="font-display text-2xl font-bold text-gold whitespace-nowrap">$30</span>
+                        </div>
+                        <p class="text-sm text-gray-500 mb-4">Navy Carhartt Knit Beanie</p>
+                        <p class="text-gray-700 leading-relaxed mb-4">
+                            Built for Buffalo&rsquo;s toughest lake-effect winters, this beanie brings together Carhartt
+                            durability and classic Queen City craft beer heritage.
+                        </p>
+                        <p class="text-gray-700 leading-relaxed mb-5">
+                            Crafted from a warm, stretchy navy blue knit, this cuffless beanie showcases the winged-bison
+                            logo embroidered in bold orange across the front, finished with the classic Carhartt woven
+                            patch stitched on the back. Whether you&rsquo;re shoveling the driveway, tailgating in Orchard
+                            Park, or grabbing a fresh pint of Rusty Chain, this rugged staple keeps you warm.
+                        </p>
+                        <ul class="space-y-2 text-sm text-gray-700 mb-6">
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Authentic Carhartt quality:</strong> dependable stretch-knit fabric for lasting warmth.</span></li>
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Custom embroidery:</strong> orange winged emblem front and center.</span></li>
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>Classic two-sided look:</strong> signature Carhartt woven label on the back.</span></li>
+                            <li class="flex gap-2"><span class="text-gold font-bold">&bull;</span><span><strong>One size fits most</strong> &middot; cuffless, low-profile fit.</span></li>
+                        </ul>
+                        <div class="mt-auto">
+                            <a href="https://www.hamburgbrewing.com/collections/flying-bison/products/flying-bison-navy-carhartt-beanie-hat" target="_blank" rel="noopener noreferrer" class="block text-center bg-navy text-white px-8 py-3 rounded-lg font-display font-medium tracking-wide hover:bg-gold hover:text-navy transition">
+                                Shop the Beanie
+                            </a>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+
+            <p class="text-center text-sm text-gray-500 mt-10">
+                Orders and shipping are handled through our online store.
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-navy text-white py-12">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex flex-col md:flex-row gap-6 md:gap-12 mb-6 md:mb-0">
+                    <a href="index.html" class="hover:text-gold transition">Home</a>
+                    <a href="about.html" class="hover:text-gold transition">About Us</a>
+                    <a href="products.html" class="hover:text-gold transition">Products</a>
+                    <a href="merch.html" class="text-gold transition">Merch</a>
+                    <a href="contact.html" class="hover:text-gold transition">Contact</a>
+                    <a href="branding.html" class="hover:text-gold transition">Branding</a>
+                </div>
+                <div class="flex items-center gap-6">
+                    <a href="#" class="hover:text-gold transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+                    </a>
+                    <a href="#" class="hover:text-gold transition">
+                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.thumb').forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                var main = document.getElementById(btn.dataset.target);
+                if (!main) return;
+                main.src = btn.dataset.src;
+                main.alt = btn.dataset.alt || main.alt;
+                var group = btn.parentElement.querySelectorAll('.thumb');
+                group.forEach(function (b) {
+                    b.classList.remove('ring-2', 'ring-navy');
+                    b.classList.add('ring-1', 'ring-gray-200');
+                });
+                btn.classList.remove('ring-1', 'ring-gray-200');
+                btn.classList.add('ring-2', 'ring-navy');
+            });
+        });
+    </script>
+    <script>
+        (function () {
+            var btn = document.getElementById('mobile-menu-btn');
+            var menu = document.getElementById('mobile-menu');
+            if (!btn || !menu) return;
+            btn.addEventListener('click', function () {
+                var closed = menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', closed ? 'false' : 'true');
+            });
+        })();
+    </script>
+</body>
+</html>
