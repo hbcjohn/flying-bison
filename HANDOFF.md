@@ -12,7 +12,7 @@ The Flying Bison Brewing Company site (Buffalo, NY): a static HTML site on Cloud
 | Local source | `/home/walt/.openclaw/workspace/projects/flying-bison-v2` |
 | Live site | https://flyingbisonbrewing.com (Pages custom domain; `www` too) |
 | Pages project | `flying-bison`, production branch `main` |
-| Deploy | `npx wrangler pages deploy . --project-name=flying-bison --commit-dirty=true` |
+| Deploy | `./deploy.sh` (staged copy → wrangler). Never `wrangler pages deploy .` directly. |
 | Credentials | `~/.openclaw/workspace/.credentials/cloudflare.json` |
 | Stack | Plain HTML/CSS/JS, self-hosted Oswald + Inter, no build step |
 
@@ -82,34 +82,55 @@ accept it as the share link. Decide before pointing search engines or press at t
 
 ## Version control
 
-- `main` is level with `origin/main` at `8a117bc`. Tree is clean; nothing unpushed.
+- `main` is level with `origin/main`. Tree is clean; nothing unpushed. Push credentials work.
 - `8a117bc` removed `images.zip` (0 bytes) and `site.zip` (1 MB stale release) from the deploy
   directory — they were being uploaded to Pages on every deploy.
-- History is linear now; the old divergence with GitHub is resolved.
-- Deploy credentials work (verified by a real deploy, see below).
+- History is linear; the old divergence with GitHub is resolved.
 
-## Deploy performed 2026-12-03
+## Deploying
 
-Deployment `58c60b4d` → https://58c60b4d.flying-bison.pages.dev, promoted to production
-(canonical deployment, branch `main`, 86 files). This is what pushed the zip removal out to the
-live site; the HTML content is byte-identical to what was already serving.
+Use `./deploy.sh`. It copies the site to a temp dir with `rsync`, excluding dev-only files, then
+runs wrangler against that copy.
 
-Verified after deploy: `/`, `/about`, `/products`, `/merch`, `/contact`, `/branding` all 200 at
-the same byte sizes as before.
+This exists because Pages' uploader publishes **every** file in the directory it is handed:
+`.assetsignore` and `.gitignore` are both ignored by `wrangler pages deploy` (verified — a file
+listing `HANDOFF.md` still got published at `/HANDOFF.md`). Handing it the bare project root is
+what published this handoff doc, the April `*.v2.html` drafts and `package.json` in the first
+place. The script excludes `HANDOFF.md`, `*.v2.html`, `package.json`, `.git`, `.wrangler`,
+`deploy.sh`.
 
-**One caveat:** Cloudflare's edge cache had the old `site.zip` stored with `s-maxage=604800`
-(7 days) from the previous deployment. It was purged twice (per-URL, then `purge_everything`),
-and `/site.zip` now resolves to the site's HTML fallback on most POPs, but a few edge locations
-were still handing out the stale 1 MB zip immediately after. It is gone from the deployment
-itself — the copies are cache only, and they age out. If it still serves a zip tomorrow,
-purge the zone cache again.
+Deploys go to production automatically because the project's production branch is `main`.
+
+## Deploys performed 2026-12-03
+
+Final deployment `9e55d9b9` (80 files, production branch `main`) → https://9e55d9b9.flying-bison.pages.dev.
+HTML content is byte-identical to what was already serving; the only change is what is no longer
+published.
+
+Verified on the deployment URL: `/`, `/about`, `/products`, `/merch`, `/contact`, `/branding` all
+200 at the same byte sizes as before; `/site.zip`, `/images.zip`, `/HANDOFF.md`, `/about.v2.html`,
+`/index.v2.html` all fall back to the site's HTML instead of serving the file.
+
+**Edge cache caveat:** the old `site.zip` was cached with `s-maxage=604800` (7 days) from an
+earlier deployment. The zone was purged repeatedly (`purge_everything`), and immediately after
+each purge some POPs still handed out the stale 1 MB zip while others already served the
+fallback. It is gone from the deployment; the stragglers are cache only and age out. If it is
+still serving a zip tomorrow, purge the zone again:
+
+```bash
+curl -X POST -H "X-Auth-Email: $CLOUDFLARE_EMAIL" -H "X-Auth-Key: $CLOUDFLARE_API_KEY" \
+  -H "Content-Type: application/json" \
+  "https://api.cloudflare.com/client/v4/zones/<zone_id>/purge_cache" \
+  --data '{"purge_everything":true}'
+```
 
 ## Loose ends
 
 - `homecoming.html` is deployed but linked from nowhere (the Homecoming section came off the
-  homepage in July). Either restore a nav entry or delete the page.
-- Legacy `*.v2.html` files (`index`, `about`, `products`, `contact`, `homecoming`) are April
-  drafts, still deployed and publicly reachable, linked from nothing. Safe to delete.
+  homepage in July). Either restore a nav entry or delete the page. It is still published, so
+  decide before someone finds it.
+- The April `*.v2.html` drafts are no longer published (excluded by `deploy.sh`) and linked from
+  nothing. Safe to delete from the repo when convenient.
 - `concepts/README.md` used to claim the concepts pass `verify_page.js`; that script was never
   committed (it lived in a scratch dir and was pruned). The claim has been corrected — if you
   want the check back, it needs rewriting.
