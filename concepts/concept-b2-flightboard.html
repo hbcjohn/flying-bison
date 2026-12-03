@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying Bison Brewing Company — Buffalo, NY</title>
+<meta name="description" content="Flying Bison Brewing Company. Buffalo Lager, Rusty Chain, and a rotating seasonal program. Brewed and canned in Hamburg, New York since 2000.">
+<style>
+  @font-face { font-family: 'Oswald'; src: url('fonts/oswald-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Oswald'; src: url('fonts/oswald-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Oswald'; src: url('fonts/oswald-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+  :root {
+    --slate: #0e1116;
+    --slate-2: #12171f;
+    --rule: rgba(240, 240, 245, 0.12);
+    --rule-2: rgba(240, 240, 245, 0.26);
+    --paper: #f0f0f5;
+    --dim: #8d95a1;
+    --gold: #c9a227;
+    --gold-hi: #e2c257;
+    --display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --pad: clamp(1.25rem, 4vw, 4rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--slate); color: var(--paper);
+    font-family: var(--body); font-size: 1rem; line-height: 1.6; font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+  .wrap { width: min(100% - var(--pad) * 2, 1400px); margin-inline: auto; }
+
+  /* technical grid: hairlines every 8 columns */
+  .grid-lines {
+    background-image: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px calc(100% / 12));
+    background-size: 100% 100%;
+  }
+  .k {
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.22em;
+    text-transform: uppercase; color: var(--dim);
+  }
+  .k--gold { color: var(--gold); }
+
+  /* header */
+  .top { border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 40; background: rgba(14,17,22,0.94); backdrop-filter: blur(10px); }
+  .top__in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 2rem; padding-block: 0.9rem; }
+  .brand img { height: 42px; width: auto; }
+  .nav { display: flex; justify-content: center; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .nav li { display: flex; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 24px; padding-block: 0.45rem;
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--dim); text-decoration: none; border-bottom: 1px solid transparent;
+  }
+  .nav a:hover { color: var(--paper); border-bottom-color: var(--gold); }
+  .nav a[aria-current="page"] { color: var(--paper); border-bottom-color: var(--gold); }
+  .top__code { font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.18em; color: var(--dim); }
+
+  /* hero */
+  .hero { position: relative; border-bottom: 1px solid var(--rule); }
+  .hero__grid { display: grid; gap: clamp(2rem, 4vw, 3.5rem); padding-block: clamp(2.5rem, 6vw, 5rem); align-items: center; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 500; margin: 1rem 0 0; text-transform: uppercase;
+    font-size: clamp(2.5rem, 6.4vw, 5.2rem); line-height: 0.94; letter-spacing: 0.005em;
+  }
+  .hero h1 span { color: var(--gold); }
+  .hero__lede { margin: 1.35rem 0 0; max-width: 42ch; color: var(--dim); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 2rem; }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.5rem;
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; background: var(--gold); color: #16130a; border: 1px solid var(--gold);
+  }
+  .btn:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
+  .btn--ghost { background: transparent; color: var(--paper); border-color: var(--rule-2); }
+  .btn--ghost:hover { border-color: var(--paper); background: rgba(240,240,245,0.06); }
+
+  .hero__art { position: relative; padding: 1.5rem; border: 1px solid var(--rule); background: rgba(240,240,245,0.02); }
+  .hero__art img { width: 100%; filter: drop-shadow(0 30px 40px rgba(0,0,0,0.6)); }
+  .hero__art .corner { position: absolute; width: 14px; height: 14px; border: 1px solid var(--gold); }
+  .hero__art .corner.tl { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .hero__art .corner.tr { top: -1px; right: -1px; border-left: 0; border-bottom: 0; }
+  .hero__art .corner.bl { bottom: -1px; left: -1px; border-right: 0; border-top: 0; }
+  .hero__art .corner.br { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
+  .hero__art .anno { position: absolute; left: 1.5rem; bottom: 1.5rem; }
+
+  .hero__strip {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: var(--rule);
+    border-top: 1px solid var(--rule);
+  }
+  .hero__strip div { background: var(--slate); padding: 1.1rem var(--pad); display: flex; flex-direction: column; gap: 0.35rem; }
+  .hero__strip dt { font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); }
+  .hero__strip dd { margin: 0; font-family: var(--display); font-size: 1rem; letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* board */
+  .board { padding-block: clamp(3rem, 6vw, 5rem); }
+  .board__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--rule-2); }
+  .board__head h2 { font-family: var(--display); font-weight: 500; text-transform: uppercase; margin: 0; font-size: clamp(1.4rem, 3vw, 2.1rem); letter-spacing: 0.02em; }
+  table.sched { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.sched th {
+    text-align: left; font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.18em;
+    text-transform: uppercase; color: var(--dim); font-weight: 400; padding: 0.9rem 0.5rem; border-bottom: 1px solid var(--rule);
+  }
+  table.sched td { padding: 1.1rem 0.5rem; border-bottom: 1px solid var(--rule); vertical-align: middle; font-size: 0.875rem; color: var(--dim); }
+  table.sched th:first-child, table.sched td:first-child { padding-left: 0; }
+  .sched .n { font-family: var(--display); font-size: 1.15rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--paper); }
+  .sched .mono { font-family: var(--mono); font-size: 0.75rem; letter-spacing: 0.06em; }
+  .status { display: inline-flex; align-items: center; gap: 0.5rem; font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.14em; text-transform: uppercase; }
+  .status i { width: 7px; height: 7px; display: block; background: var(--gold); }
+  .status--now i { background: #67c98a; }
+  .status--later i { background: var(--rule-2); border: 1px solid var(--dim); }
+
+  /* products */
+  .flight { padding-block: clamp(3rem, 6vw, 5rem); border-top: 1px solid var(--rule); }
+  .flight__grid { display: grid; gap: 1.25rem; }
+  .card {
+    border: 1px solid var(--rule); padding: 1.25rem; display: grid; gap: 1rem;
+    background: linear-gradient(180deg, rgba(240,240,245,0.035), rgba(240,240,245,0.01));
+  }
+  .card__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; }
+  .card img { width: 100%; filter: drop-shadow(0 18px 24px rgba(0,0,0,0.55)); }
+  .card h3 { font-family: var(--display); font-weight: 500; text-transform: uppercase; margin: 0.35rem 0 0; font-size: 1.35rem; letter-spacing: 0.03em; }
+  .card p { margin: 0; }
+  .card .style { font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+  .card dl { display: grid; grid-template-columns: auto 1fr; gap: 0.4rem 1rem; margin: 0.5rem 0 0; font-size: 0.8125rem; }
+  .card dt { font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); align-self: center; }
+  .card dd { margin: 0; color: var(--paper); }
+
+  /* statement */
+  .statement { border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding-block: clamp(3rem, 8vw, 6rem); }
+  .statement p {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.5rem, 3.6vw, 2.9rem); line-height: 1.12; letter-spacing: 0.01em; margin: 0; max-width: 30ch;
+  }
+  .statement span { color: var(--gold); }
+
+  /* footer */
+  footer { padding-block: 3rem 2.5rem; }
+  .foot { display: grid; gap: 2rem; }
+  .foot h3 { font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; font-weight: 400; }
+  .foot ul { list-style: none; margin: 0; padding: 0; }
+  .foot li { margin-bottom: 0.5rem; }
+  .foot a { font-size: 0.875rem; color: var(--dim); text-decoration: none; display: inline-block; padding-block: 0.15rem; }
+  .foot a:hover { color: var(--paper); }
+  .foot__legal { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--rule); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+
+  @media (min-width: 780px) {
+    .hero__grid { grid-template-columns: 1.1fr 0.9fr; }
+    .hero__strip { grid-template-columns: repeat(4, 1fr); }
+    .flight__grid { grid-template-columns: repeat(3, 1fr); }
+    .foot { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    table.sched .hide-sm { display: table-cell; }
+  }
+  @media (max-width: 779px) {
+    .nav { display: none; }
+    table.sched .hide-sm { display: none; }
+    table.sched th:last-child, table.sched td:last-child { display: none; }
+    .top__code { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html" aria-label="Flying Bison Brewing Company — home">
+      <img src="../images/FlyingBison-Logo-White.png" alt="Flying Bison Brewing Company" width="504" height="290">
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="about.html">Heritage</a></li>
+        <li><a href="products.html" aria-current="page">The Beer</a></li>
+        <li><a href="merch.html">Merch</a></li>
+        <li><a href="contact.html">Visit</a></li>
+        <li><a href="branding.html">Brand</a></li>
+      </ul>
+    </nav>
+    <span class="top__code">EST. 2000 / BUF</span>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <div class="wrap grid-lines">
+      <div class="hero__grid">
+        <div>
+          <p class="k k--gold" style="margin:0">Flight plan &nbsp;/&nbsp; 2027</p>
+          <h1>Every batch<br>has a <span>window.</span></h1>
+          <p class="hero__lede">
+            Two year-round lagers, three seasonal releases, one canning line in Hamburg.
+            The schedule does not move for anyone.
+          </p>
+          <div class="hero__actions">
+            <a class="btn" href="products.html">Read the schedule</a>
+            <a class="btn btn--ghost" href="contact.html">Visit</a>
+          </div>
+        </div>
+
+        <figure class="hero__art" style="margin:0">
+          <span class="corner tl" aria-hidden="true"></span>
+          <span class="corner tr" aria-hidden="true"></span>
+          <span class="corner bl" aria-hidden="true"></span>
+          <span class="corner br" aria-hidden="true"></span>
+          <img src="../images/AviatorRed6Pack2027.webp" alt="Aviator Red Irish Style Red Ale 6-pack and can" width="1400" height="1050">
+          <figcaption class="anno">
+            <p class="k k--gold" style="margin:0">Next departure</p>
+            <p class="k" style="margin:0.25rem 0 0">Aviator Red / Jan–Apr / 5.6%</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <dl class="hero__strip">
+        <div><dt>Established</dt><dd>2000</dd></div>
+        <div><dt>Brewery</dt><dd>Hamburg, NY</dd></div>
+        <div><dt>Year round</dt><dd>Buffalo Lager / Rusty Chain</dd></div>
+        <div><dt>Next release</dt><dd>Aviator Red / Jan</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="board" id="seasonals">
+    <div class="wrap">
+      <div class="board__head">
+        <h2>Seasonal schedule</h2>
+        <p class="k" style="margin:0">6-pack 12oz cans &amp; draft &nbsp;/&nbsp; 4-month windows</p>
+      </div>
+
+      <table class="sched">
+        <caption class="k" style="text-align:left;padding:.75rem 0">2027 release calendar</caption>
+        <thead>
+          <tr>
+            <th scope="col" style="width:30%">Beer</th>
+            <th scope="col" class="hide-sm" style="width:24%">Style</th>
+            <th scope="col" style="width:12%">ABV</th>
+            <th scope="col" style="width:18%">Window</th>
+            <th scope="col" style="width:16%">Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" class="n" style="border-bottom:1px solid var(--rule);padding:1.1rem 0.5rem 1.1rem 0;text-align:left">Buffalo Lager</th>
+            <td class="hide-sm">Premium Lager</td>
+            <td class="mono">4.8%</td>
+            <td class="mono">Jan – Dec</td>
+            <td><span class="status status--now"><i></i>Year round</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="n" style="border-bottom:1px solid var(--rule);padding:1.1rem 0.5rem 1.1rem 0;text-align:left">Rusty Chain</th>
+            <td class="hide-sm">Vienna-Style Lager</td>
+            <td class="mono">5.25%</td>
+            <td class="mono">Jan – Dec</td>
+            <td><span class="status status--now"><i></i>Year round</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="n" style="border-bottom:1px solid var(--rule);padding:1.1rem 0.5rem 1.1rem 0;text-align:left">Aviator Red</th>
+            <td class="hide-sm">Irish Style Red Ale</td>
+            <td class="mono">5.6%</td>
+            <td class="mono">Jan – Apr</td>
+            <td><span class="status"><i></i>Returns Jan</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="n" style="border-bottom:1px solid var(--rule);padding:1.1rem 0.5rem 1.1rem 0;text-align:left">HefeBison</th>
+            <td class="hide-sm">German Style Wheat Ale</td>
+            <td class="mono">5.7%</td>
+            <td class="mono">May – Aug</td>
+            <td><span class="status status--later"><i></i>Scheduled</span></td>
+          </tr>
+          <tr>
+            <th scope="row" class="n" style="border-bottom:1px solid var(--rule);padding:1.1rem 0.5rem 1.1rem 0;text-align:left">Blackbird Stout</th>
+            <td class="hide-sm">Oatmeal Stout</td>
+            <td class="mono">5.6%</td>
+            <td class="mono">Sep – Dec</td>
+            <td><span class="status status--later"><i></i>Scheduled</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="flight" id="beer">
+    <div class="wrap">
+      <div class="board__head" style="border-bottom:0;padding-bottom:1.5rem">
+        <h2>On the line</h2>
+        <p class="k" style="margin:0">Cans, kegs, and draft across Western New York</p>
+      </div>
+
+      <div class="flight__grid">
+        <article class="card">
+          <div class="card__top">
+            <div>
+              <p class="k" style="margin:0">No. 01</p>
+              <h3>Buffalo Lager</h3>
+              <p class="style">Premium Lager</p>
+            </div>
+          </div>
+          <img src="assets/buflager.png" alt="Buffalo Lager 12-pack and can" width="461" height="333">
+          <dl>
+            <dt>ABV</dt><dd>4.8%</dd>
+            <dt>Malt</dt><dd>Pilsner, CaraCopper</dd>
+            <dt>Formats</dt><dd>12-pack / 16oz 6-pack / draft</dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <div class="card__top">
+            <div>
+              <p class="k" style="margin:0">No. 02</p>
+              <h3>Rusty Chain</h3>
+              <p class="style">Vienna-Style Lager</p>
+            </div>
+          </div>
+          <img src="assets/rusty.png" alt="Rusty Chain 12-pack, 6-pack and can" width="600" height="424">
+          <dl>
+            <dt>ABV</dt><dd>5.25%</dd>
+            <dt>Malt</dt><dd>Pilsner, Vienna, Munich, Crystal 65</dd>
+            <dt>Formats</dt><dd>12-pack / 6-pack / draft</dd>
+          </dl>
+        </article>
+
+        <article class="card">
+          <div class="card__top">
+            <div>
+              <p class="k" style="margin:0">No. 03</p>
+              <h3>Aviator Red</h3>
+              <p class="style">Irish Style Red Ale</p>
+            </div>
+          </div>
+          <img src="../images/AviatorRed6Pack2027.webp" alt="Aviator Red 6-pack and can" width="1400" height="1050">
+          <dl>
+            <dt>ABV</dt><dd>5.6%</dd>
+            <dt>Malt</dt><dd>Caramel Munich 60, Vienna, Chocolate</dd>
+            <dt>Formats</dt><dd>6-pack 12oz / 1/6 keg / 1/2 keg</dd>
+          </dl>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="statement">
+    <div class="wrap">
+      <p>“Brewed and canned in Hamburg, New York. <span>Same brewers, same kettle,</span> since 2000.”</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="../images/FlyingBison-Logo-White.png" alt="Flying Bison Brewing Company" width="504" height="290" style="height:40px;width:auto;margin-bottom:1rem">
+        <p style="margin:0;font-size:0.8125rem;color:var(--dim);max-width:30ch">Brewed and canned in Hamburg, New York. Family owned since 2000.</p>
+      </div>
+      <div>
+        <h3>Beer</h3>
+        <ul>
+          <li><a href="products.html">Buffalo Lager</a></li>
+          <li><a href="products.html">Rusty Chain</a></li>
+          <li><a href="#seasonals">Seasonal schedule</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li><a href="contact.html">Taproom</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="merch.html">Merch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">Heritage</a></li>
+          <li><a href="branding.html">Brand &amp; press</a></li>
+          <li><a href="products.html">Where to buy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; 2027 Flying Bison Brewing Company / Hamburg, NY</span>
+      <span>Please drink responsibly</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

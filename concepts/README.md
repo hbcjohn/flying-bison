@@ -8,6 +8,8 @@ Not deployed. Open any file directly in a browser; all assets and fonts are loca
 | `concept-a-editorial.html` | Paper & Ink — editorial restraint | Stripe (light-at-scale display type, hairline rules, tabular data) |
 | `concept-b-nightflight.html` | Night Flight — cinematic dark | SpaceX (full-bleed dark, uppercase tracked labels, no cards) |
 | `concept-c-taproom.html` | Taproom — warm and photographic | Airbnb (soft cards, layered shadows, rounded, photo-led) |
+| `concept-b2-flightboard.html` | Departure Board — technical dark | Airport timetable + Swiss grid: mono labels, hairline rules, status dots |
+| `concept-b3-cellar.html` | Cellar — photographic dark | Film-poster: full-bleed photograph, type over image, minimal chrome |
 
 All three keep: Oswald display + Inter body, navy `#0D1B2A`, gold `#C9A227`,
 the white/navy logo lockup, real product cutouts, real photography, and the

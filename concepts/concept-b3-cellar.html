@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flying Bison Brewing Company — Buffalo, NY</title>
+<meta name="description" content="Flying Bison Brewing Company. Buffalo Lager, Rusty Chain, and a rotating seasonal program. Brewed and canned in Hamburg, New York since 2000.">
+<style>
+  @font-face { font-family: 'Oswald'; src: url('fonts/oswald-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Oswald'; src: url('fonts/oswald-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+  @font-face { font-family: 'Oswald'; src: url('fonts/oswald-600.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-300.woff2') format('woff2'); font-weight: 300; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-400.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+  @font-face { font-family: 'Inter'; src: url('fonts/inter-500.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+
+  :root {
+    --black: #08090b;
+    --near: #0d0f12;
+    --paper: #f4f2ee;
+    --dim: #a9a49b;
+    --gold: #c9a227;
+    --gold-hi: #e3c65a;
+    --line: rgba(244, 242, 238, 0.13);
+    --line-2: rgba(244, 242, 238, 0.28);
+    --display: 'Oswald', 'Arial Narrow', system-ui, sans-serif;
+    --body: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --pad: clamp(1.25rem, 4vw, 4.5rem);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; background: var(--black); color: var(--paper);
+    font-family: var(--body); font-size: 1rem; line-height: 1.65; font-weight: 300;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { max-width: 100%; display: block; height: auto; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 4px; }
+  .wrap { width: min(100% - var(--pad) * 2, 1280px); margin-inline: auto; }
+  .k { font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--dim); }
+  .k--gold { color: var(--gold); }
+
+  /* header floats over the hero */
+  .top { position: absolute; inset: 0 0 auto 0; z-index: 30; }
+  .top__in { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; padding-block: 1.25rem; }
+  .brand img { height: 44px; width: auto; }
+  .nav { display: flex; gap: 2rem; list-style: none; margin: 0; padding: 0; }
+  .nav li { display: flex; }
+  .nav a {
+    display: inline-flex; align-items: center; min-height: 24px; padding-block: 0.45rem;
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: rgba(244,242,238,0.8); text-decoration: none; border-bottom: 1px solid transparent;
+  }
+  .nav a:hover { color: var(--paper); border-bottom-color: var(--gold); }
+  .nav a[aria-current="page"] { color: var(--paper); border-bottom-color: var(--gold); }
+
+  /* hero: photograph first */
+  .hero { position: relative; min-height: min(92svh, 900px); display: grid; align-items: end; overflow: hidden; }
+  .hero__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.62; }
+  .hero::after {
+    content: ""; position: absolute; inset: 0;
+    background:
+      linear-gradient(to top, rgba(8,9,11,0.96) 0%, rgba(8,9,11,0.55) 42%, rgba(8,9,11,0.15) 70%, rgba(8,9,11,0.75) 100%),
+      radial-gradient(120% 80% at 15% 90%, rgba(8,9,11,0.85), transparent 60%);
+  }
+  .hero__in { position: relative; z-index: 2; padding-block: clamp(6rem, 14vh, 9rem) clamp(2rem, 5vh, 3rem); }
+  .hero__rule { width: 64px; height: 2px; background: var(--gold); margin-bottom: 1.5rem; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 500; margin: 0; text-transform: uppercase;
+    font-size: clamp(2.6rem, 7.5vw, 6rem); line-height: 0.9; letter-spacing: 0.005em;
+    text-shadow: 0 2px 30px rgba(0,0,0,0.5);
+  }
+  .hero h1 em { font-style: normal; color: var(--gold); }
+  .hero__sub { margin: 1.35rem 0 0; max-width: 40ch; color: rgba(244,242,238,0.82); font-size: 1.0625rem; }
+  .hero__foot {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 1rem; margin-top: clamp(2rem, 6vh, 3.5rem); padding-top: 1.25rem; border-top: 1px solid var(--line-2);
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 1.6rem;
+    font-family: var(--mono); font-size: 0.625rem; letter-spacing: 0.2em; text-transform: uppercase;
+    text-decoration: none; background: var(--gold); color: #17130a; border: 1px solid var(--gold);
+  }
+  .btn:hover { background: var(--gold-hi); border-color: var(--gold-hi); }
+  .btn--ghost { background: transparent; color: var(--paper); border-color: var(--line-2); }
+  .btn--ghost:hover { border-color: var(--paper); background: rgba(244,242,238,0.06); }
+  .hero__actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+  /* statement */
+  .intro { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+  .intro p {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase;
+    font-size: clamp(1.5rem, 3.4vw, 2.75rem); line-height: 1.14; margin: 0; max-width: 34ch;
+  }
+  .intro p span { color: var(--gold); }
+  .intro__meta { display: flex; flex-wrap: wrap; gap: 0.6rem 2rem; margin-top: 2rem; }
+
+  /* constants */
+  .consts { border-top: 1px solid var(--line); }
+  .const { display: grid; gap: clamp(1.5rem, 4vw, 3rem); align-items: center; padding-block: clamp(2.5rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+  .const__art { position: relative; }
+  .const__art img { width: 100%; filter: drop-shadow(0 40px 50px rgba(0,0,0,0.7)); }
+  .const__num {
+    font-family: var(--display); font-size: clamp(3rem, 8vw, 6rem); line-height: 0.8;
+    color: rgba(201, 162, 39, 0.72); letter-spacing: 0.02em;
+  }
+  .const h2 {
+    font-family: var(--display); font-weight: 500; text-transform: uppercase; margin: 0.5rem 0 0.4rem;
+    font-size: clamp(2rem, 5vw, 3.6rem); line-height: 0.95; letter-spacing: 0.01em;
+  }
+  .const .style { margin: 0; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  .const .desc { margin: 1.25rem 0 0; color: var(--dim); max-width: 42ch; }
+  .const dl { display: grid; grid-template-columns: auto 1fr; gap: 0.55rem 1.5rem; margin: 1.75rem 0 0; }
+  .const dt { font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); align-self: center; }
+  .const dd { margin: 0; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+
+  /* windows */
+  .windows { padding-block: clamp(3rem, 7vw, 5.5rem); }
+  .win { display: grid; grid-template-columns: auto 1fr; gap: 1rem 2rem; padding-block: 1.75rem; border-top: 1px solid var(--line); align-items: baseline; }
+  .win:last-of-type { border-bottom: 1px solid var(--line); }
+  .win__i { font-family: var(--mono); font-size: 0.6875rem; color: var(--gold); letter-spacing: 0.12em; }
+  .win__body { display: grid; gap: 0.35rem; }
+  .win h3 { font-family: var(--display); font-weight: 500; text-transform: uppercase; margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: 0.02em; }
+  .win .meta { margin: 0; font-family: var(--mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--dim); }
+  .win__months { display: flex; gap: 3px; margin-top: 0.5rem; max-width: 320px; }
+  .win__months i { height: 4px; flex: 1; background: rgba(244,242,238,0.12); }
+  .win__months i.on { background: var(--gold); }
+
+  /* photo band */
+  .band { position: relative; overflow: hidden; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .band img { width: 100%; height: clamp(300px, 46vw, 520px); object-fit: cover; opacity: 0.75; }
+  .band__t {
+    position: absolute; inset: auto 0 clamp(1.5rem, 4vw, 3rem) 0;
+    padding-inline: var(--pad);
+  }
+  .band__t p {
+    font-family: var(--display); font-weight: 400; text-transform: uppercase; margin: 0;
+    font-size: clamp(1.25rem, 2.8vw, 2.1rem); line-height: 1.15; max-width: 26ch;
+    text-shadow: 0 2px 24px rgba(0,0,0,0.8);
+  }
+
+  /* closing */
+  .closing { padding-block: clamp(3.5rem, 8vw, 6.5rem); text-align: left; }
+  .closing h2 { font-family: var(--display); font-weight: 500; text-transform: uppercase; margin: 0; font-size: clamp(2.2rem, 6vw, 4.6rem); line-height: 0.94; }
+  .closing p { color: var(--dim); max-width: 44ch; margin: 1.25rem 0 0; }
+  .closing .hero__actions { margin-top: 2rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2.75rem 2.25rem; }
+  .foot { display: grid; gap: 2rem; }
+  .foot h3 { font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin: 0 0 1rem; font-weight: 400; }
+  .foot ul { list-style: none; margin: 0; padding: 0; }
+  .foot li { margin-bottom: 0.5rem; }
+  .foot a { font-size: 0.875rem; color: var(--dim); text-decoration: none; display: inline-block; padding-block: 0.15rem; }
+  .foot a:hover { color: var(--paper); }
+  .foot__legal { margin-top: 2.25rem; padding-top: 1.25rem; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; justify-content: space-between; font-family: var(--mono); font-size: 0.5625rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--dim); }
+
+  @media (min-width: 780px) {
+    .const { grid-template-columns: 1fr 1fr; }
+    .const:nth-of-type(even) .const__art { order: 2; }
+    .const:nth-of-type(even) .const__body { order: 1; }
+    .foot { grid-template-columns: 1.4fr 1fr 1fr 1fr; }
+    .win { grid-template-columns: 90px 1fr auto; }
+  }
+  @media (max-width: 779px) {
+    .nav { display: none; }
+    .top { position: static; background: var(--black); border-bottom: 1px solid var(--line); }
+  }
+  @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="brand" href="index.html" aria-label="Flying Bison Brewing Company — home">
+      <img src="../images/FlyingBison-Logo-White.png" alt="Flying Bison Brewing Company" width="504" height="290">
+    </a>
+    <nav aria-label="Primary">
+      <ul class="nav">
+        <li><a href="about.html">Heritage</a></li>
+        <li><a href="products.html" aria-current="page">The Beer</a></li>
+        <li><a href="merch.html">Merch</a></li>
+        <li><a href="contact.html">Visit</a></li>
+        <li><a href="branding.html">Brand</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="hero">
+    <img class="hero__bg" src="../images/RustyChainCanning27.jpg" alt="Rusty Chain cans on the canning line" width="4080" height="3072">
+    <div class="wrap hero__in">
+      <div class="hero__rule" aria-hidden="true"></div>
+      <p class="k k--gold" style="margin:0 0 1rem">Buffalo, New York &nbsp;/&nbsp; Since 2000</p>
+      <h1>Cold beer.<br>Long<br><em>winters.</em></h1>
+      <p class="hero__sub">Two year-round lagers. Three seasonal windows. One canning line in Hamburg that runs the way it always has.</p>
+      <div class="hero__foot">
+        <div class="hero__actions">
+          <a class="btn" href="products.html">The beer</a>
+          <a class="btn btn--ghost" href="contact.html">Visit the taproom</a>
+        </div>
+        <p class="k" style="margin:0">Buffalo Lager 4.8% &nbsp;/&nbsp; Rusty Chain 5.25%</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="intro">
+    <div class="wrap">
+      <p>We make two beers <span>every day of the year</span> and three that come and go with the weather.</p>
+      <div class="intro__meta">
+        <span class="k">Brewed in Hamburg, NY</span>
+        <span class="k">Family owned</span>
+        <span class="k">Cans &amp; draft</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="consts" id="beer">
+    <div class="wrap">
+      <article class="const">
+        <div class="const__art">
+          <img src="assets/buflager.png" alt="Buffalo Lager 12-pack and can" width="461" height="333">
+        </div>
+        <div class="const__body">
+          <p class="const__num" aria-hidden="true">01</p>
+          <h2>Buffalo Lager</h2>
+          <p class="style">Premium Lager &middot; 4.8% ABV</p>
+          <p class="desc">Clean, cold, and built to be the beer that lives in the fridge. Pilsner malt, a touch of CaraCopper, and a finish that does not linger.</p>
+          <dl>
+            <dt>Formats</dt><dd>12-pack &middot; 16oz 6-pack &middot; draft</dd>
+            <dt>Malt</dt><dd>Pilsner, CaraCopper</dd>
+          </dl>
+        </div>
+      </article>
+
+      <article class="const">
+        <div class="const__art">
+          <img src="assets/rusty.png" alt="Rusty Chain 12-pack, 6-pack and can" width="600" height="424">
+        </div>
+        <div class="const__body">
+          <p class="const__num" aria-hidden="true">02</p>
+          <h2>Rusty Chain</h2>
+          <p class="style">Vienna-Style Lager &middot; 5.25% ABV</p>
+          <p class="desc">Toasty Vienna malt with a caramel backbone and noble hops that keep it dry. The beer that turns lager skeptics around.</p>
+          <dl>
+            <dt>Formats</dt><dd>12-pack &middot; 6-pack &middot; draft</dd>
+            <dt>Malt</dt><dd>Pilsner, Vienna, Munich, Crystal 65</dd>
+          </dl>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="windows" id="seasonals">
+    <div class="wrap">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:baseline;padding-bottom:1.5rem">
+        <h2 style="font-family:var(--display);font-weight:500;text-transform:uppercase;font-size:clamp(1.6rem,3.4vw,2.4rem);margin:0;letter-spacing:0.02em">The windows</h2>
+        <p class="k" style="margin:0">2027 &nbsp;/&nbsp; 4 months each</p>
+      </div>
+
+      <div class="win">
+        <p class="win__i">01</p>
+        <div class="win__body">
+          <h3>Aviator Red</h3>
+          <p class="meta">Irish Style Red Ale &middot; 5.6% &middot; January – April</p>
+          <div class="win__months" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="k" style="margin:0">Returns Jan</p>
+      </div>
+
+      <div class="win">
+        <p class="win__i">02</p>
+        <div class="win__body">
+          <h3>HefeBison</h3>
+          <p class="meta">German Style Wheat Ale &middot; 5.7% &middot; May – August</p>
+          <div class="win__months" aria-hidden="true"><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <p class="k" style="margin:0">Scheduled</p>
+      </div>
+
+      <div class="win">
+        <p class="win__i">03</p>
+        <div class="win__body">
+          <h3>Blackbird Stout</h3>
+          <p class="meta">Oatmeal Stout &middot; 5.6% &middot; September – December</p>
+          <div class="win__months" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        </div>
+        <p class="k" style="margin:0">Scheduled</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="band">
+    <img src="../images/FlyingBisonEventWebPic2.jpg" alt="Friends drinking Flying Bison beer at an event" width="600" height="512" loading="lazy">
+    <div class="band__t">
+      <p>Brewed by people who still show up with a glass in their hand.</p>
+    </div>
+  </div>
+
+  <section class="closing">
+    <div class="wrap">
+      <p class="k k--gold" style="margin:0 0 1rem">Find our beer</p>
+      <h2>Out there<br>all year.</h2>
+      <p>Bottle shops, grocery stores and bars across Western New York — or come to Hamburg and get it from the source.</p>
+      <div class="hero__actions">
+        <a class="btn" href="products.html">Where to buy</a>
+        <a class="btn btn--ghost" href="contact.html">Taproom hours</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <img src="../images/FlyingBison-Logo-White.png" alt="Flying Bison Brewing Company" width="504" height="290" style="height:40px;width:auto;margin-bottom:1rem">
+        <p style="margin:0;font-size:0.8125rem;color:var(--dim);max-width:30ch">Brewed and canned in Hamburg, New York. Family owned since 2000.</p>
+      </div>
+      <div>
+        <h3>Beer</h3>
+        <ul>
+          <li><a href="products.html">Buffalo Lager</a></li>
+          <li><a href="products.html">Rusty Chain</a></li>
+          <li><a href="#seasonals">Seasonal windows</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Visit</h3>
+        <ul>
+          <li><a href="contact.html">Taproom</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="merch.html">Merch</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Company</h3>
+        <ul>
+          <li><a href="about.html">Heritage</a></li>
+          <li><a href="branding.html">Brand &amp; press</a></li>
+          <li><a href="products.html">Where to buy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__legal">
+      <span>&copy; 2027 Flying Bison Brewing Company / Hamburg, NY</span>
+      <span>Please drink responsibly</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
