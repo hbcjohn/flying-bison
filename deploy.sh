@@ -19,18 +19,23 @@ cd "$(dirname "$0")"
 PROJECT="flying-bison"
 CREDS="${CLOUDFLARE_CREDS:-$HOME/.openclaw/workspace/.credentials/cloudflare.json}"
 
-if [[ -z "${CLOUDFLARE_API_KEY:-}" || -z "${CLOUDFLARE_EMAIL:-}" ]]; then
-  if [[ ! -f "$CREDS" ]]; then
-    echo "error: no CLOUDFLARE_API_KEY/CLOUDFLARE_EMAIL set and no creds file at $CREDS" >&2
-    exit 1
-  fi
-  eval "$(python3 - "$CREDS" <<'PY'
+# Prefer a scoped API token when the environment provides one (the bot's profile exports
+# CLOUDFLARE_API_TOKEN + CLOUDFLARE_ACCOUNT_ID). Fall back to the account global key so an
+# operator can still deploy by hand from a shell that has only the creds file.
+if [[ -z "${CLOUDFLARE_API_TOKEN:-}" ]]; then
+  if [[ -z "${CLOUDFLARE_API_KEY:-}" || -z "${CLOUDFLARE_EMAIL:-}" ]]; then
+    if [[ ! -f "$CREDS" ]]; then
+      echo "error: no CLOUDFLARE_API_TOKEN, no CLOUDFLARE_API_KEY/CLOUDFLARE_EMAIL, and no creds file at $CREDS" >&2
+      exit 1
+    fi
+    eval "$(python3 - "$CREDS" <<'PY'
 import json, sys, shlex
 d = json.load(open(sys.argv[1]))
 print("export CLOUDFLARE_API_KEY=%s" % shlex.quote(d["cloudflare_global_api_key"]))
 print("export CLOUDFLARE_EMAIL=%s" % shlex.quote(d["email"]))
 PY
 )"
+  fi
 fi
 
 STAGE="$(mktemp -d "${TMPDIR:-/tmp}/fb-deploy.XXXXXX")"

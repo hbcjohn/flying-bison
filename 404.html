@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="/images/FlyingBison_Favicon.png" type="image/png">
+    <title>Page not found — Flying Bison Brewing Company</title>
+    <meta name="robots" content="noindex">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'display': ['Oswald', 'sans-serif'],
+                        'sans': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    colors: {
+                        'navy': '#0D1B2A',
+                        'navy-light': '#1B2838',
+                        'gold': '#C9A227',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="font-sans antialiased bg-white text-navy">
+
+    <nav class="bg-navy text-white">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex items-center justify-between h-16">
+                <a href="/" class="inline-flex items-center shrink-0">
+                    <img src="/images/FlyingBison-Logo-White.png" alt="Flying Bison Brewing Company"
+                         width="504" height="290" class="w-auto h-12 md:h-[52px]" />
+                </a>
+                <div class="flex items-center space-x-6 text-sm md:text-base">
+                    <a href="/about" class="hover:text-gold transition font-medium">About Us</a>
+                    <a href="/products" class="hover:text-gold transition font-medium">Products</a>
+                    <a href="/merch" class="hover:text-gold transition font-medium">Merch</a>
+                    <a href="/contact" class="hover:text-gold transition font-medium">Contact</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-3xl mx-auto px-6 py-24 md:py-32 text-center">
+        <p class="font-display text-gold tracking-[0.3em] text-sm md:text-base uppercase">Off the map</p>
+        <h1 class="font-display text-7xl md:text-9xl font-semibold mt-4 leading-none">404</h1>
+        <p class="text-xl md:text-2xl mt-6 text-navy">
+            That page has left the building.
+        </p>
+        <p class="mt-4 text-gray-600 max-w-md mx-auto">
+            The link may be old, or the page may have moved. Start again from the taproom — we'll get you
+            back to the beer.
+        </p>
+
+        <div class="mt-10 flex flex-wrap items-center justify-center gap-4">
+            <a href="/" class="inline-block bg-navy text-white px-8 py-3 rounded-lg font-display font-medium hover:bg-navy-light transition">
+                Back to the homepage
+            </a>
+            <a href="/products" class="inline-block border border-navy text-navy px-8 py-3 rounded-lg font-display font-medium hover:bg-navy hover:text-white transition">
+                See our beers
+            </a>
+        </div>
+    </main>
+
+    <footer class="bg-navy text-gray-300">
+        <div class="max-w-6xl mx-auto px-6 py-10 text-sm flex flex-col md:flex-row items-center justify-between gap-4">
+            <p>&copy; 2026 Flying Bison Brewing Company · Buffalo, NY</p>
+            <div class="flex items-center space-x-6">
+                <a href="/" class="hover:text-gold transition">Home</a>
+                <a href="/contact" class="hover:text-gold transition">Contact</a>
+                <a href="/branding" class="hover:text-gold transition">Branding</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
