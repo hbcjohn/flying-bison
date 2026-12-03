@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Flying Bison — Design Directions</title>
+<style>
+  @font-face { font-family:'Oswald'; src:url('fonts/oswald-400.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Oswald'; src:url('fonts/oswald-500.woff2') format('woff2'); font-weight:500; }
+  @font-face { font-family:'Oswald'; src:url('fonts/oswald-600.woff2') format('woff2'); font-weight:600; }
+  @font-face { font-family:'Inter'; src:url('fonts/inter-300.woff2') format('woff2'); font-weight:300; }
+  @font-face { font-family:'Inter'; src:url('fonts/inter-400.woff2') format('woff2'); font-weight:400; }
+  @font-face { font-family:'Inter'; src:url('fonts/inter-500.woff2') format('woff2'); font-weight:500; }
+  @page { size: 297mm 210mm; margin: 0; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:'Inter',system-ui,sans-serif; }
+  .page { width:297mm; height:210mm; position:relative; overflow:hidden; page-break-after:always; break-after:page; }
+  .page:last-child { page-break-after:auto; }
+  .k { font-size:8pt; letter-spacing:.24em; text-transform:uppercase; margin:0; }
+  .gold { color:#c9a227; }
+  .pnum { position:absolute; right:10mm; bottom:6mm; font-size:7pt; letter-spacing:.18em; margin:0; opacity:.6; font-family:'Inter'; }
+
+  /* cover */
+  .cover { padding:22mm 20mm; display:flex; flex-direction:column; align-items:flex-start; }
+  .covlogo { height:15mm; width:auto; align-self:flex-start; flex:none; }
+  .covbody { margin-top:auto; }
+  .cover h1 { font-family:'Oswald'; font-weight:500; text-transform:uppercase; font-size:54pt; line-height:.92; margin:6mm 0 0; }
+  .covlede { max-width:120mm; color:#9a948b; font-size:11pt; line-height:1.6; margin:8mm 0 0; }
+  .covlist { list-style:none; display:flex; gap:10mm; margin:12mm 0 0; padding:0; flex-wrap:wrap; }
+  .covlist li { font-family:'Oswald'; text-transform:uppercase; font-size:11pt; letter-spacing:.06em; }
+  .covlist span { color:#c9a227; margin-right:3mm; font-size:9pt; }
+
+  /* summary */
+  .sum { display:grid; grid-template-columns:1fr 1fr; }
+  .sum__left { padding:20mm; display:flex; flex-direction:column; }
+  .sum h2 { font-family:'Oswald'; font-weight:500; text-transform:uppercase; font-size:40pt; line-height:.95; margin:4mm 0 0; letter-spacing:.005em; }
+  .sum__tag { font-size:13pt; line-height:1.4; margin:4mm 0 0; max-width:90mm; }
+  .sum__dl { display:grid; grid-template-columns:26mm 1fr; gap:0; margin:auto 0 0; font-size:9.5pt; }
+  .sum__dl dt { padding:3.6mm 0; border-top:.4pt solid; font-size:7pt; letter-spacing:.18em; text-transform:uppercase; align-self:start; }
+  .sum__dl dd { padding:3.6mm 0 3.6mm 4mm; border-top:.4pt solid; margin:0; line-height:1.5; }
+  .sum__right { position:relative; overflow:hidden; display:flex; flex-direction:column; }
+  .sum__right img { width:100%; height:auto; display:block; }
+  .sum__right { background:#111; }
+
+  /* full page slices */
+  .shot { background:#fff; }
+  .shot img { width:100%; height:100%; display:block; }
+  .shot_label { position:absolute; left:8mm; bottom:5.5mm; font-size:6.6pt; letter-spacing:.18em; text-transform:uppercase; margin:0; padding:1.4mm 2.4mm; border:0.4pt solid rgba(128,128,128,.45); }
+
+  /* close */
+  .close { padding:20mm; display:flex; flex-direction:column; }
+  .cmp { width:100%; border-collapse:collapse; font-size:8.6pt; }
+  .cmp th { text-align:left; font-size:7pt; letter-spacing:.16em; text-transform:uppercase; color:#9a948b; font-weight:400; padding:0 0 3mm; border-bottom:.4pt solid rgba(244,242,238,.2); }
+  .cmp tbody th { color:#c9a227; padding:3.4mm 6mm 3.4mm 0; border-bottom:.4pt solid rgba(244,242,238,.12); }
+  .cmp td { padding:3.4mm 6mm 3.4mm 0; border-bottom:.4pt solid rgba(244,242,238,.12); color:#e6e2da; }
+  .cmp tr th:first-child { width:26mm; }
+  .close__note { margin-top:auto; }
+</style></head>
+<body>
+
+<section class="page cover" style="background:#08090b;color:#f4f2ee">
+  <img class="covlogo" src="../images/FlyingBison-Logo-White.png" alt="Flying Bison Brewing Company" width="504" height="290">
+  <div class="covbody">
+    <p class="k gold">Design directions &nbsp;/&nbsp; December 2026</p>
+    <h1>Five ways to<br>wear the brand.</h1>
+    <p class="covlede">Homepage concepts for Flying Bison Brewing Company. Same beer, same facts,
+      same photography — five different voices. None of this is deployed; production is untouched.</p>
+    <ul class="covlist">
+      <li><span>01</span>Paper &amp; Ink</li><li><span>02</span>Night Flight</li><li><span>03</span>Departure Board</li><li><span>04</span>Cellar</li><li><span>05</span>Taproom</li>
+    </ul>
+  </div>
+  <p class="pnum">1</p>
+</section>
+<section class="page sum" style="background:#fbfaf8;color:#0d1b2a">
+  <div class="sum__left">
+    <p class="k" style="color:#8a6f16">Concept 01 / 05</p>
+    <h2>Paper &amp; Ink</h2>
+    <p class="sum__tag" style="color:#5d6a78">Editorial restraint — the catalogue voice.</p>
+    <dl class="sum__dl" style="border-color:rgba(13,27,42,.16)">
+      <dt style="color:#5d6a78;border-color:rgba(13,27,42,.16)">Keeps</dt><dd style="border-color:rgba(13,27,42,.16)">Navy, gold, Oswald, product as the subject</dd>
+      <dt style="color:#5d6a78;border-color:rgba(13,27,42,.16)">Changes</dt><dd style="border-color:rgba(13,27,42,.16)">Cards become hairline rows; the seasonal programme becomes a real data table</dd>
+      <dt style="color:#5d6a78;border-color:rgba(13,27,42,.16)">Watch out</dt><dd style="border-color:rgba(13,27,42,.16)">It is cool by design. Needs strong photography to feel warm</dd>
+    </dl>
+    <p class="k" style="margin-top:auto;color:#5d6a78">Pages 3–6 show the full page</p>
+  </div>
+  <div class="sum__right">
+    <img src="deck/a-0.jpg" alt="Preview of the Paper &amp; Ink concept, top of page" width="1920" height="1358">
+    <img src="deck/a-1.jpg" alt="Preview of the Paper &amp; Ink concept, second screen" width="1920" height="1358">
+  </div>
+  <p class="pnum" style="color:#5d6a78">2</p>
+</section>
+<section class="page shot">
+  <img src="deck/a-0.jpg" alt="Paper &amp; Ink — page detail 1" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Paper &amp; Ink &nbsp;·&nbsp; 1/4</p>
+  <p class="pnum" style="color:#5d6a78">3</p>
+</section>
+<section class="page shot">
+  <img src="deck/a-1.jpg" alt="Paper &amp; Ink — page detail 2" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Paper &amp; Ink &nbsp;·&nbsp; 2/4</p>
+  <p class="pnum" style="color:#5d6a78">4</p>
+</section>
+<section class="page shot">
+  <img src="deck/a-2.jpg" alt="Paper &amp; Ink — page detail 3" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Paper &amp; Ink &nbsp;·&nbsp; 3/4</p>
+  <p class="pnum" style="color:#5d6a78">5</p>
+</section>
+<section class="page shot">
+  <img src="deck/a-3.jpg" alt="Paper &amp; Ink — page detail 4" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Paper &amp; Ink &nbsp;·&nbsp; 4/4</p>
+  <p class="pnum" style="color:#5d6a78">6</p>
+</section>
+<section class="page sum" style="background:#08090b;color:#f4f2ee">
+  <div class="sum__left">
+    <p class="k" style="color:#8a6f16">Concept 02 / 05</p>
+    <h2>Night Flight</h2>
+    <p class="sum__tag" style="color:#9a948b">Cinematic dark — the product on a lit stage.</p>
+    <dl class="sum__dl" style="border-color:rgba(244,242,238,.16)">
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Keeps</dt><dd style="border-color:rgba(244,242,238,.16)">Logo lockup, gold accent, product cutouts</dd>
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Changes</dt><dd style="border-color:rgba(244,242,238,.16)">Near-black canvas, numbered chapters, radial glow, no cards</dd>
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Watch out</dt><dd style="border-color:rgba(244,242,238,.16)">Dark sites age badly if imagery stays thin</dd>
+    </dl>
+    <p class="k" style="margin-top:auto;color:#9a948b">Pages 8–13 show the full page</p>
+  </div>
+  <div class="sum__right">
+    <img src="deck/b-0.jpg" alt="Preview of the Night Flight concept, top of page" width="1920" height="1358">
+    <img src="deck/b-1.jpg" alt="Preview of the Night Flight concept, second screen" width="1920" height="1358">
+  </div>
+  <p class="pnum" style="color:#9a948b">7</p>
+</section>
+<section class="page shot">
+  <img src="deck/b-0.jpg" alt="Night Flight — page detail 1" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Night Flight &nbsp;·&nbsp; 1/6</p>
+  <p class="pnum" style="color:#9a948b">8</p>
+</section>
+<section class="page shot">
+  <img src="deck/b-1.jpg" alt="Night Flight — page detail 2" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Night Flight &nbsp;·&nbsp; 2/6</p>
+  <p class="pnum" style="color:#9a948b">9</p>
+</section>
+<section class="page shot">
+  <img src="deck/b-2.jpg" alt="Night Flight — page detail 3" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Night Flight &nbsp;·&nbsp; 3/6</p>
+  <p class="pnum" style="color:#9a948b">10</p>
+</section>
+<section class="page shot">
+  <img src="deck/b-3.jpg" alt="Night Flight — page detail 4" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Night Flight &nbsp;·&nbsp; 4/6</p>
+  <p class="pnum" style="color:#9a948b">11</p>
+</section>
+<section class="page shot">
+  <img src="deck/b-4.jpg" alt="Night Flight — page detail 5" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Night Flight &nbsp;·&nbsp; 5/6</p>
+  <p class="pnum" style="color:#9a948b">12</p>
+</section>
+<section class="page shot">
+  <img src="deck/b-5.jpg" alt="Night Flight — page detail 6" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Night Flight &nbsp;·&nbsp; 6/6</p>
+  <p class="pnum" style="color:#9a948b">13</p>
+</section>
+<section class="page sum" style="background:#08090b;color:#f4f2ee">
+  <div class="sum__left">
+    <p class="k" style="color:#8a6f16">Concept 03 / 05</p>
+    <h2>Departure Board</h2>
+    <p class="sum__tag" style="color:#9a948b">Technical dark — the schedule is the brand.</p>
+    <dl class="sum__dl" style="border-color:rgba(244,242,238,.16)">
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Keeps</dt><dd style="border-color:rgba(244,242,238,.16)">Aviation heritage, with no aeroplane props</dd>
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Changes</dt><dd style="border-color:rgba(244,242,238,.16)">Mono labels, 12-column hairline grid, status board, bracketed panel</dd>
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Watch out</dt><dd style="border-color:rgba(244,242,238,.16)">Reads precise — can feel cold to a walk-in customer</dd>
+    </dl>
+    <p class="k" style="margin-top:auto;color:#9a948b">Pages 15–18 show the full page</p>
+  </div>
+  <div class="sum__right">
+    <img src="deck/b2-0.jpg" alt="Preview of the Departure Board concept, top of page" width="1920" height="1358">
+    <img src="deck/b2-1.jpg" alt="Preview of the Departure Board concept, second screen" width="1920" height="1358">
+  </div>
+  <p class="pnum" style="color:#9a948b">14</p>
+</section>
+<section class="page shot">
+  <img src="deck/b2-0.jpg" alt="Departure Board — page detail 1" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Departure Board &nbsp;·&nbsp; 1/4</p>
+  <p class="pnum" style="color:#9a948b">15</p>
+</section>
+<section class="page shot">
+  <img src="deck/b2-1.jpg" alt="Departure Board — page detail 2" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Departure Board &nbsp;·&nbsp; 2/4</p>
+  <p class="pnum" style="color:#9a948b">16</p>
+</section>
+<section class="page shot">
+  <img src="deck/b2-2.jpg" alt="Departure Board — page detail 3" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Departure Board &nbsp;·&nbsp; 3/4</p>
+  <p class="pnum" style="color:#9a948b">17</p>
+</section>
+<section class="page shot">
+  <img src="deck/b2-3.jpg" alt="Departure Board — page detail 4" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Departure Board &nbsp;·&nbsp; 4/4</p>
+  <p class="pnum" style="color:#9a948b">18</p>
+</section>
+<section class="page sum" style="background:#08090b;color:#f4f2ee">
+  <div class="sum__left">
+    <p class="k" style="color:#8a6f16">Concept 04 / 05</p>
+    <h2>Cellar</h2>
+    <p class="sum__tag" style="color:#9a948b">Film poster — atmosphere over information.</p>
+    <dl class="sum__dl" style="border-color:rgba(244,242,238,.16)">
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Keeps</dt><dd style="border-color:rgba(244,242,238,.16)">Photography of the line, the gold rule, the quiet tone</dd>
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Changes</dt><dd style="border-color:rgba(244,242,238,.16)">Full-bleed image hero, almost no chrome, giant product spacing</dd>
+      <dt style="color:#9a948b;border-color:rgba(244,242,238,.16)">Watch out</dt><dd style="border-color:rgba(244,242,238,.16)">Only works with 10–15 good photos; the library has roughly four</dd>
+    </dl>
+    <p class="k" style="margin-top:auto;color:#9a948b">Pages 20–25 show the full page</p>
+  </div>
+  <div class="sum__right">
+    <img src="deck/b3-0.jpg" alt="Preview of the Cellar concept, top of page" width="1920" height="1358">
+    <img src="deck/b3-1.jpg" alt="Preview of the Cellar concept, second screen" width="1920" height="1358">
+  </div>
+  <p class="pnum" style="color:#9a948b">19</p>
+</section>
+<section class="page shot">
+  <img src="deck/b3-0.jpg" alt="Cellar — page detail 1" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Cellar &nbsp;·&nbsp; 1/6</p>
+  <p class="pnum" style="color:#9a948b">20</p>
+</section>
+<section class="page shot">
+  <img src="deck/b3-1.jpg" alt="Cellar — page detail 2" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Cellar &nbsp;·&nbsp; 2/6</p>
+  <p class="pnum" style="color:#9a948b">21</p>
+</section>
+<section class="page shot">
+  <img src="deck/b3-2.jpg" alt="Cellar — page detail 3" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Cellar &nbsp;·&nbsp; 3/6</p>
+  <p class="pnum" style="color:#9a948b">22</p>
+</section>
+<section class="page shot">
+  <img src="deck/b3-3.jpg" alt="Cellar — page detail 4" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Cellar &nbsp;·&nbsp; 4/6</p>
+  <p class="pnum" style="color:#9a948b">23</p>
+</section>
+<section class="page shot">
+  <img src="deck/b3-4.jpg" alt="Cellar — page detail 5" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Cellar &nbsp;·&nbsp; 5/6</p>
+  <p class="pnum" style="color:#9a948b">24</p>
+</section>
+<section class="page shot">
+  <img src="deck/b3-5.jpg" alt="Cellar — page detail 6" width="1920" height="1358">
+  <p class="shot_label" style="color:#f4f2ee;background:#08090b">Cellar &nbsp;·&nbsp; 6/6</p>
+  <p class="pnum" style="color:#9a948b">25</p>
+</section>
+<section class="page sum" style="background:#fbfaf8;color:#0d1b2a">
+  <div class="sum__left">
+    <p class="k" style="color:#8a6f16">Concept 05 / 05</p>
+    <h2>Taproom</h2>
+    <p class="sum__tag" style="color:#5d6a78">Warm, photographic hospitality.</p>
+    <dl class="sum__dl" style="border-color:rgba(13,27,42,.16)">
+      <dt style="color:#5d6a78;border-color:rgba(13,27,42,.16)">Keeps</dt><dd style="border-color:rgba(13,27,42,.16)">Navy and gold, product cards, real beer facts</dd>
+      <dt style="color:#5d6a78;border-color:rgba(13,27,42,.16)">Changes</dt><dd style="border-color:rgba(13,27,42,.16)">Cream ground, rounded cards with layered shadow, people and place</dd>
+      <dt style="color:#5d6a78;border-color:rgba(13,27,42,.16)">Watch out</dt><dd style="border-color:rgba(13,27,42,.16)">The easiest to get wrong — drifts to generic craft</dd>
+    </dl>
+    <p class="k" style="margin-top:auto;color:#5d6a78">Pages 27–30 show the full page</p>
+  </div>
+  <div class="sum__right">
+    <img src="deck/c-0.jpg" alt="Preview of the Taproom concept, top of page" width="1920" height="1358">
+    <img src="deck/c-1.jpg" alt="Preview of the Taproom concept, second screen" width="1920" height="1358">
+  </div>
+  <p class="pnum" style="color:#5d6a78">26</p>
+</section>
+<section class="page shot">
+  <img src="deck/c-0.jpg" alt="Taproom — page detail 1" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Taproom &nbsp;·&nbsp; 1/4</p>
+  <p class="pnum" style="color:#5d6a78">27</p>
+</section>
+<section class="page shot">
+  <img src="deck/c-1.jpg" alt="Taproom — page detail 2" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Taproom &nbsp;·&nbsp; 2/4</p>
+  <p class="pnum" style="color:#5d6a78">28</p>
+</section>
+<section class="page shot">
+  <img src="deck/c-2.jpg" alt="Taproom — page detail 3" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Taproom &nbsp;·&nbsp; 3/4</p>
+  <p class="pnum" style="color:#5d6a78">29</p>
+</section>
+<section class="page shot">
+  <img src="deck/c-3.jpg" alt="Taproom — page detail 4" width="1920" height="1358">
+  <p class="shot_label" style="color:#0d1b2a;background:#fbfaf8">Taproom &nbsp;·&nbsp; 4/4</p>
+  <p class="pnum" style="color:#5d6a78">30</p>
+</section>
+<section class="page close" style="background:#08090b;color:#f4f2ee">
+  <p class="k gold">Where they differ</p>
+  <h2 style="font-family:'Oswald';font-weight:500;text-transform:uppercase;font-size:38px;line-height:1;margin:.4rem 0 1.4rem">Not a palette question.<br>A personality question.</h2>
+  <table class="cmp">
+    <thead><tr><th></th><th>Paper &amp; Ink</th><th>Night Flight</th><th>Departure Board</th><th>Cellar</th><th>Taproom</th></tr></thead>
+    <tbody>
+      <tr><th>Mechanism</th><td>type + rules</td><td>glow + chapters</td><td>grid + schedule</td><td>photograph + type</td><td>cards + people</td></tr>
+      <tr><th>Feels like</th><td>a design annual</td><td>a title sequence</td><td>an operations board</td><td>a film poster</td><td>a place you'd go</td></tr>
+      <tr><th>Sells</th><td>credibility</td><td>drama</td><td>the programme</td><td>mood</td><td>a visit</td></tr>
+      <tr><th>Needs</th><td>photography</td><td>nothing new</td><td>nothing new</td><td>10–15 photos</td><td>better photos</td></tr>
+    </tbody>
+  </table>
+  <div class="close__note">
+    <p style="margin:0;color:#9a948b;max-width:70ch">All five keep the brand facts: Buffalo Lager 4.8%, Rusty Chain 5.25%,
+    Aviator Red 5.6% (Jan–Apr), HefeBison 5.7% (May–Aug), Blackbird Stout 5.6% (Sep–Dec). Every concept passes the
+    accessibility and responsive checks at 360–1440px, with self-hosted fonts and no external dependencies.</p>
+    <p class="k gold" style="margin-top:1.2rem">Next step — pick a direction, and we build it out across every page.</p>
+  </div>
+  <p class="pnum" style="color:#6f6a63">31</p>
+</section>
+</body></html>

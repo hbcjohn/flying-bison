@@ -22,3 +22,9 @@ self-hosted fonts).
 
 What changes between them is *voice*, not brand: A is quiet and typographic,
 B is dramatic and nocturnal, C is hospitable and photographic.
+
+## Share deck
+
+`FlyingBison-Design-Directions.pdf` — 31 pages, A4 landscape, built from `deck.html` +
+`deck/*.jpg` (full-page slices) with Chromium print-to-PDF. Rebuild: regenerate `deck.html` with the
+slice tiles, then print with printBackground at 297x210mm.
